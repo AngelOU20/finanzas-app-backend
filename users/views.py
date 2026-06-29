@@ -17,12 +17,20 @@ from .schemas import (
 from .serializers import (
     ChangePasswordSerializer,
     CustomTokenObtainPairSerializer,
+    DeleteMeSerializer,
     LogoutSerializer,
     MeResponseSerializer,
     RegisterResponseSerializer,
+    UpdateMeSerializer,
     UserRegistrationSerializer,
 )
-from .services import change_password, create_user, logout_user
+from .services import (
+    change_password,
+    create_user,
+    deactivate_user,
+    logout_user,
+    update_user_profile,
+)
 from .types import ChangePasswordDTO, UserCreateDTO
 
 
@@ -108,18 +116,45 @@ class LogoutView(APIView):
             )
 
 
+@me_schema
 class MeView(APIView):
     """
-    Vista para obtener los datos del usuario autenticado. Útil para que el
-    frontend pueda recuperar la identidad del usuario tras un refresh de página
-    cuando solo conserva el access token.
+    Vista del perfil del usuario autenticado.
+
+    - `GET` devuelve los datos para que el frontend recupere la identidad
+      tras un refresh de página.
+    - `PATCH` permite actualizar campos modificables del perfil
+      (identidad, contacto, dirección, bio, visibilidad).
+    - `DELETE` desactiva la propia cuenta (soft-delete) tras confirmar
+      la contraseña actual.
     """
 
     permission_classes = [IsAuthenticated]
 
-    @me_schema
     def get(self, request):
         return Response(MeResponseSerializer(request.user).data)
+
+    def patch(self, request):
+        serializer = UpdateMeSerializer(
+            instance=request.user,
+            data=request.data,
+            partial=True,
+        )
+        serializer.is_valid(raise_exception=True)
+
+        update_user_profile(request.user, **serializer.validated_data)
+
+        return Response(MeResponseSerializer(request.user).data)
+
+    def delete(self, request):
+        serializer = DeleteMeSerializer(
+            data=request.data, context={"request": request}
+        )
+        serializer.is_valid(raise_exception=True)
+
+        deactivate_user(request.user)
+
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class ChangePasswordView(APIView):
