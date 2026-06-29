@@ -49,6 +49,12 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "drf_spectacular_sidecar",
     "users",
+    "navigation",
+    "categories",
+    "accounts",
+    "transactions",
+    "budgets",
+    "goals",
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
@@ -205,6 +211,22 @@ SPECTACULAR_SETTINGS = {
     "SWAGGER_UI_DIST": "SIDECAR",  # Le dice a Swagger que use los archivos locales
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "REDOC_DIST": "SIDECAR",
+    # Renombrar enums con colisión: tanto Category como Transaction tienen un
+    # campo `kind` con choices distintos. Sin esto, drf-spectacular les pone
+    # nombres opacos (Kind566Enum, Kind99bEnum) y warnea. El importer no
+    # soporta nested attribute access (Class.Kind.choices), por eso pasamos
+    # los choices inline.
+    "ENUM_NAME_OVERRIDES": {
+        "CategoryKindEnum": [
+            ("INCOME", "Ingreso"),
+            ("EXPENSE", "Gasto"),
+        ],
+        "TransactionKindEnum": [
+            ("INCOME", "Ingreso"),
+            ("EXPENSE", "Gasto"),
+            ("TRANSFER", "Transferencia"),
+        ],
+    },
 }
 
 

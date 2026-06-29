@@ -36,4 +36,16 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     # Incluimos las URLs de la aplicación de usuarios bajo el prefijo 'api/v0/users/'
     path("api/v0/users/", include("users.urls")),
+    # Menú de navegación dinámico, consumido por el frontend para hidratar el sidebar
+    path("api/v0/menu/", include("navigation.urls")),
+    # Categorías de movimientos financieros (ingresos / gastos) por usuario
+    path("api/v0/categories/", include("categories.urls")),
+    # Cuentas (bancarias, efectivo, tarjetas, ahorros) por usuario
+    path("api/v0/accounts/", include("accounts.urls")),
+    # Transacciones: ingresos, gastos y transferencias entre cuentas
+    path("api/v0/transactions/", include("transactions.urls")),
+    # Presupuestos: límite mensual por categoría con consumo calculado server-side
+    path("api/v0/budgets/", include("budgets.urls")),
+    # Objetivos de ahorro con aportes (Goal + GoalContribution)
+    path("api/v0/goals/", include("goals.urls")),
 ]
