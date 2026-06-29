@@ -1,7 +1,9 @@
 from .request import (
     ChangePasswordSerializer,
     CustomTokenObtainPairSerializer,
+    DeleteMeSerializer,
     LogoutSerializer,
+    UpdateMeSerializer,
     UserRegistrationSerializer,
 )
 from .response import (
@@ -17,6 +19,8 @@ __all__ = [
     "CustomTokenObtainPairSerializer",
     "LogoutSerializer",
     "ChangePasswordSerializer",
+    "UpdateMeSerializer",
+    "DeleteMeSerializer",
     # Response
     "UserDetailResponseSerializer",
     "MeResponseSerializer",

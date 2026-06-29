@@ -31,7 +31,18 @@ class MeResponseSerializer(serializers.ModelSerializer):
             "email",
             "role",
             "is_active",
+            "avatar",
+            # Perfil extendido
+            "phone_number",
+            "country",
+            "address",
+            "state",
+            "city",
+            "zip_code",
+            "about",
+            "is_public",
         ]
+        read_only_fields = ["id", "username", "role", "is_active"]
 
 
 # --- Login ---
